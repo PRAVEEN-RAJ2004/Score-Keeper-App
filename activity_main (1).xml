@@ -1,0 +1,405 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_dark"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="24dp"
+        android:paddingBottom="24dp">
+
+        <!-- ── App Title ─────────────────────────────────────────── -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:text="🏟 SCORE KEEPER"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.15"
+            android:textColor="@color/white"
+            android:layout_marginBottom="4dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:text="Tap team names to rename · Tap events to score"
+            android:textSize="12sp"
+            android:textColor="@color/gray_text"
+            android:layout_marginBottom="16dp" />
+
+        <!-- ── Sport Picker ──────────────────────────────────────── -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardBackgroundColor="@color/card_dark"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="4dp"
+            android:layout_marginBottom="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:padding="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Sport:"
+                    android:textColor="@color/gray_text"
+                    android:textSize="14sp"
+                    android:layout_marginEnd="12dp" />
+
+                <Spinner
+                    android:id="@+id/spinner_sport"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:popupBackground="@color/card_dark"
+                    android:entries="@array/sports_array" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- ── Scoreboard ────────────────────────────────────────── -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardBackgroundColor="@color/card_dark"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="8dp"
+            android:layout_marginBottom="8dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <!-- Team A Panel -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:padding="20dp"
+                    android:background="@color/team_a_bg">
+
+                    <TextView
+                        android:id="@+id/tv_team_a_name"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="TEAM A"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/team_a_accent"
+                        android:background="@drawable/name_tap_bg"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:paddingTop="4dp"
+                        android:paddingBottom="4dp"
+                        android:layout_marginBottom="8dp" />
+
+                    <TextView
+                        android:id="@+id/tv_team_a_score"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0"
+                        android:textSize="80sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/white"
+                        android:lineSpacingMultiplier="0.9"
+                        tools:text="24" />
+                </LinearLayout>
+
+                <!-- VS divider -->
+                <LinearLayout
+                    android:layout_width="40dp"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:background="@color/card_dark">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="VS"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/gray_text" />
+                </LinearLayout>
+
+                <!-- Team B Panel -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:padding="20dp"
+                    android:background="@color/team_b_bg">
+
+                    <TextView
+                        android:id="@+id/tv_team_b_name"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="TEAM B"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/team_b_accent"
+                        android:background="@drawable/name_tap_bg"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:paddingTop="4dp"
+                        android:paddingBottom="4dp"
+                        android:layout_marginBottom="8dp" />
+
+                    <TextView
+                        android:id="@+id/tv_team_b_score"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0"
+                        android:textSize="80sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/white"
+                        android:lineSpacingMultiplier="0.9"
+                        tools:text="17" />
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- ── Winner Badge ──────────────────────────────────────── -->
+        <TextView
+            android:id="@+id/tv_winner_badge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@color/gold"
+            android:visibility="gone"
+            android:layout_marginBottom="12dp"
+            android:layout_marginTop="4dp"
+            tools:text="🏆 TEAM A leading"
+            tools:visibility="visible" />
+
+        <!-- ── Scoring Buttons ───────────────────────────────────── -->
+        <!-- Column Headers -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="6dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="TEAM A"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="@color/team_a_accent"
+                android:letterSpacing="0.1" />
+
+            <View android:layout_width="16dp" android:layout_height="1dp" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="TEAM B"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="@color/team_b_accent"
+                android:letterSpacing="0.1" />
+        </LinearLayout>
+
+        <!-- Button Row 1 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_a1"
+                android:layout_width="0dp"
+                android:layout_height="60dp"
+                android:layout_weight="1"
+                android:text="Free Throw\n+1"
+                android:textSize="11sp"
+                android:textAllCaps="false"
+                app:backgroundTint="@color/team_a_accent"
+                app:cornerRadius="10dp" />
+
+            <View android:layout_width="8dp" android:layout_height="1dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_b1"
+                android:layout_width="0dp"
+                android:layout_height="60dp"
+                android:layout_weight="1"
+                android:text="Free Throw\n+1"
+                android:textSize="11sp"
+                android:textAllCaps="false"
+                app:backgroundTint="@color/team_b_accent"
+                app:cornerRadius="10dp" />
+        </LinearLayout>
+
+        <!-- Button Row 2 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_a2"
+                android:layout_width="0dp"
+                android:layout_height="60dp"
+                android:layout_weight="1"
+                android:text="2 Pointer\n+2"
+                android:textSize="11sp"
+                android:textAllCaps="false"
+                app:backgroundTint="@color/team_a_accent"
+                app:cornerRadius="10dp" />
+
+            <View android:layout_width="8dp" android:layout_height="1dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_b2"
+                android:layout_width="0dp"
+                android:layout_height="60dp"
+                android:layout_weight="1"
+                android:text="2 Pointer\n+2"
+                android:textSize="11sp"
+                android:textAllCaps="false"
+                app:backgroundTint="@color/team_b_accent"
+                app:cornerRadius="10dp" />
+        </LinearLayout>
+
+        <!-- Button Row 3 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_a3"
+                android:layout_width="0dp"
+                android:layout_height="60dp"
+                android:layout_weight="1"
+                android:text="3 Pointer\n+3"
+                android:textSize="11sp"
+                android:textAllCaps="false"
+                app:backgroundTint="@color/team_a_accent"
+                app:cornerRadius="10dp" />
+
+            <View android:layout_width="8dp" android:layout_height="1dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_b3"
+                android:layout_width="0dp"
+                android:layout_height="60dp"
+                android:layout_weight="1"
+                android:text="3 Pointer\n+3"
+                android:textSize="11sp"
+                android:textAllCaps="false"
+                app:backgroundTint="@color/team_b_accent"
+                app:cornerRadius="10dp" />
+        </LinearLayout>
+
+        <!-- Button Row 4 (hidden for Basketball) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_a4"
+                android:layout_width="0dp"
+                android:layout_height="60dp"
+                android:layout_weight="1"
+                android:text="Touchdown\n+6"
+                android:textSize="11sp"
+                android:textAllCaps="false"
+                android:visibility="gone"
+                app:backgroundTint="@color/team_a_accent"
+                app:cornerRadius="10dp" />
+
+            <View android:layout_width="8dp" android:layout_height="1dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_b4"
+                android:layout_width="0dp"
+                android:layout_height="60dp"
+                android:layout_weight="1"
+                android:text="Touchdown\n+6"
+                android:textSize="11sp"
+                android:textAllCaps="false"
+                android:visibility="gone"
+                app:backgroundTint="@color/team_b_accent"
+                app:cornerRadius="10dp" />
+        </LinearLayout>
+
+        <!-- ── Undo Row ───────────────────────────────────────────── -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_a_minus"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="↩ Undo  -1"
+                android:textSize="12sp"
+                android:textAllCaps="false"
+                android:textColor="@color/team_a_accent"
+                app:strokeColor="@color/team_a_accent"
+                app:cornerRadius="10dp" />
+
+            <View android:layout_width="8dp" android:layout_height="1dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_b_minus"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="↩ Undo  -1"
+                android:textSize="12sp"
+                android:textAllCaps="false"
+                android:textColor="@color/team_b_accent"
+                app:strokeColor="@color/team_b_accent"
+                app:cornerRadius="10dp" />
+        </LinearLayout>
+
+        <!-- ── Reset Button ──────────────────────────────────────── -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_reset"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="🔄  Reset All Scores"
+            android:textColor="@color/gray_text"
+            android:textSize="13sp"
+            android:textAllCaps="false" />
+
+    </LinearLayout>
+</ScrollView>
